@@ -1,0 +1,13 @@
+----------------------------------------------------------------
+Mon Sep 08 22:17:48 ART 2025:
+Booting Derby version The Apache Software Foundation - Apache Derby - 10.17.1.0 - (1913217): instance a816c00e-0199-2c0c-ebcd-00001e50cd78 
+on database directory C:\Users\PC\OneDrive\Escritorio\SPRING\tp_integrador1\tpIntegrador1 with class loader jdk.internal.loader.ClassLoaders$AppClassLoader@5c647e05 
+Loaded from file:/C:/Users/PC/.m2/repository/org/apache/derby/derby/10.17.1.0/derby-10.17.1.0.jar
+java.vendor=Eclipse Adoptium
+java.runtime.version=21.0.7+6-LTS
+user.dir=C:\Users\PC\OneDrive\Escritorio\SPRING\tp_integrador1
+os.name=Windows 11
+os.arch=amd64
+os.version=10.0
+derby.system.home=null
+Database Class Loader started - derby.database.classpath=''
