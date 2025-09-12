@@ -2,6 +2,7 @@ package com.arqui_web.tp_integrador1.daos.Derby;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
@@ -33,7 +34,7 @@ public class ProductoDAOImplDerby implements ProductoDAO {
 			try (Statement st = this.connection.createStatement()) {
 
 				String table = "CREATE TABLE Producto (" + "id INT NOT NULL GENERATED ALWAYS AS IDENTITY, "
-						+ "nombre VARCHAR(45), " + "valor DECIMAL(10,2), " + "PRIMARY KEY (id)" + ") ENGINE=InnoDB";
+						+ "nombre VARCHAR(45), " + "valor DECIMAL(10,2), " + "PRIMARY KEY (id)" + ")";
 
 				st.executeUpdate(table);
 			}
@@ -59,6 +60,34 @@ public class ProductoDAOImplDerby implements ProductoDAO {
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
+	}
+
+	@Override
+	public Producto getProductoMayorRecaudacion() {
+		try {
+			if (this.connection.isClosed()) {
+				this.connection = ConnectionFactory.getInstance().connect(ConnectionFactory.DERBY);
+			}
+			String sql = "SELECT p.id, p.nombre, p.valor, SUM(fp.cantidad) * p.valor AS recaudacion "
+					+ "FROM producto p " + "INNER JOIN facturaproducto fp ON p.id = fp.idProducto "
+					+ "GROUP BY p.id, p.nombre, p.valor " + "ORDER BY recaudacion DESC " + "FETCH FIRST 1 ROWS ONLY";
+
+			try (PreparedStatement ps = this.connection.prepareStatement(sql)) {
+
+				ResultSet rs = ps.executeQuery();
+
+				if (rs.next()) {
+					int id = rs.getInt(1);
+					String nombre = rs.getString(2);
+					float valor = rs.getFloat(3);
+
+					return new Producto(id, nombre, valor);
+				}
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return null;
 	}
 
 	@Override

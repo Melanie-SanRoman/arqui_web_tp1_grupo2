@@ -2,14 +2,17 @@ package com.arqui_web.tp_integrador1.daos.MySQL;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
-import java.util.List;
 
 import com.arqui_web.tp_integrador1.daos.ClienteDAO;
 import com.arqui_web.tp_integrador1.model.Cliente;
 import com.arqui_web.tp_integrador1.service.ConnectionFactory;
 
+/**
+ * 
+ */
 public class ClienteDAOImplMySQL implements ClienteDAO {
 	private Connection connection;
 
@@ -62,19 +65,34 @@ public class ClienteDAOImplMySQL implements ClienteDAO {
 	}
 
 	@Override
-	public List<Cliente> getClienteMasFacturados() {
-		// TODO Auto-generated method stub
+	public ResultSet getClientesOrdenadosPorFacturacion() {
+		try {
+			if (this.connection.isClosed()) {
+				this.connection = ConnectionFactory.getInstance().connect(ConnectionFactory.MYSQL);
+			}
+			String sql = "SELECT " + "    c.id, " + "    c.nombre, " + "    c.email, "
+					+ "    SUM(cantidad * valor) AS facturacion " + "FROM cliente c "
+					+ "INNER JOIN factura f ON c.id = f.idCliente "
+					+ "INNER JOIN facturaproducto fp ON f.id = fp.idFactura "
+					+ "INNER JOIN producto p ON fp.idProducto = p.id " + "GROUP BY c.id " + "ORDER BY facturacion DESC";
+
+			PreparedStatement ps = this.connection.prepareStatement(sql);
+			return ps.executeQuery();
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
 		return null;
 	}
-	
+
 	@Override
 	public void closeConnection() {
-	    try {
-	        if (this.connection != null && !this.connection.isClosed()) {
-	            this.connection.close();
-	        }
-	    } catch (SQLException e) {
-	        e.printStackTrace();
-	    }
+		try {
+			if (this.connection != null && !this.connection.isClosed()) {
+				this.connection.close();
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
 	}
 }

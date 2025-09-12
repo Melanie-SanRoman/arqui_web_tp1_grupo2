@@ -29,4 +29,8 @@ public class Producto {
 	public int getId() {
 		return id;
 	}
+	@Override
+	public String toString() {
+		return "Producto [id=" + id + ", nombre=" + nombre + ", valor=" + valor + "]";
+	}
 }

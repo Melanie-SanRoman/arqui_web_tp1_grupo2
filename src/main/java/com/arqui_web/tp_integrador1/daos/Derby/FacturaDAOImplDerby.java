@@ -34,8 +34,7 @@ public class FacturaDAOImplDerby implements FacturaDAO {
 
 				String table = "CREATE TABLE Factura (" + "  id INT NOT NULL GENERATED ALWAYS AS IDENTITY, "
 						+ "  idCliente INT NOT NULL, " + "  PRIMARY KEY (id), " + "  CONSTRAINT fk_factura_cliente "
-						+ "    FOREIGN KEY (idCliente) REFERENCES Cliente(id) "
-						+ "    ON UPDATE CASCADE ON DELETE RESTRICT" + ") ENGINE=InnoDB";
+						+ "    FOREIGN KEY (idCliente) REFERENCES Cliente(id) " + "    ON DELETE RESTRICT" + ")";
 
 				st.executeUpdate(table);
 			}

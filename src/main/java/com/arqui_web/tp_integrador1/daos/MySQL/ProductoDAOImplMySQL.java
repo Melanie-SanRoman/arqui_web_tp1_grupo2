@@ -2,6 +2,7 @@ package com.arqui_web.tp_integrador1.daos.MySQL;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
@@ -58,6 +59,35 @@ public class ProductoDAOImplMySQL implements ProductoDAO {
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
+	}
+
+	@Override
+	public Producto getProductoMayorRecaudacion() {
+		try {
+			if (this.connection.isClosed()) {
+				this.connection = ConnectionFactory.getInstance().connect(ConnectionFactory.MYSQL);
+			}
+			String sql = "SELECT p.id, p.nombre, p.valor, SUM(fp.cantidad) * p.valor AS recaudacion "
+					+ "FROM producto p " + "INNER JOIN facturaproducto fp ON p.id = fp.idProducto " + "GROUP BY p.id "
+					+ "ORDER BY recaudacion DESC " + "LIMIT 1";
+
+			try (PreparedStatement ps = this.connection.prepareStatement(sql)) {
+
+				ResultSet rs = ps.executeQuery();
+
+				if (rs.next()) {
+					int id = rs.getInt(1);
+					String nombre = rs.getString(2);
+					float valor = rs.getFloat(3);
+
+					return new Producto(id, nombre, valor);
+				}
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
+		return null;
 	}
 
 	@Override
