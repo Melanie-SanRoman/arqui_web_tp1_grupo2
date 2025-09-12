@@ -55,6 +55,44 @@ import com.arqui_web.tp_integrador1.service.loadersCSV.ProductoLoaderCSV;
  * @see FacturaProductoLoaderCSV
  */
 public class AppMySQL {
+
+	/**
+	 * Ejecuta consultas sobre productos y clientes, mostrando resultados por
+	 * consola.
+	 * <p>
+	 * Este método realiza las siguientes acciones:
+	 * <ul>
+	 * <li>Obtiene el producto con mayor recaudación mediante
+	 * {@link ProductoDAO#getProductoMayorRecaudacion()} y lo imprime en
+	 * consola.</li>
+	 * <li>Obtiene un {@link ResultSet} con los clientes ordenados por facturación
+	 * mediante {@link ClienteDAO#getClientesOrdenadosPorFacturacion()} y recorre
+	 * sus resultados, imprimiendo Id, Nombre y Facturación de cada cliente.</li>
+	 * </ul>
+	 * </p>
+	 * <p>
+	 * Cualquier excepción {@link SQLException} generada al recorrer el ResultSet
+	 * será capturada y su traza se imprimirá en consola.
+	 * </p>
+	 *
+	 * @throws SQLException si ocurre un error al obtener datos desde la base de datos (capturado internamente).
+	 */
+	public static void mostrarProductoYClientes(ProductoDAO productoDAO, ClienteDAO clienteDAO) {
+		Producto p = productoDAO.getProductoMayorRecaudacion();
+		System.out.println(p);
+
+		ResultSet rs = clienteDAO.getClientesOrdenadosPorFacturacion();
+
+		try {
+			while (rs.next()) {
+				System.out.println(
+						"Id: " + rs.getInt(1) + ". Nombre: " + rs.getString(2) + ". Facturacion: " + rs.getDouble(4));
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+	}
+
 	public static void main(String[] args) {
 
 		// Obtener una instancia de DAOFactory (patrón Singleton)
@@ -93,18 +131,6 @@ public class AppMySQL {
 
 		System.out.println("Productos cargados desde CSV.");
 
-		Producto p = productoDAO.getProductoMayorRecaudacion();
-		System.out.println(p);
-
-		ResultSet rs = clienteDAO.getClientesOrdenadosPorFacturacion();
-
-		try {
-			while (rs.next()) {
-				System.out.println(
-						"Id: " + rs.getInt(1) + ". Nombre: " + rs.getString(2) + ". Facturacion: " + rs.getDouble(4));
-			}
-		} catch (SQLException e) {
-			e.printStackTrace();
-		}
+		mostrarProductoYClientes(productoDAO, clienteDAO);
 	}
 }

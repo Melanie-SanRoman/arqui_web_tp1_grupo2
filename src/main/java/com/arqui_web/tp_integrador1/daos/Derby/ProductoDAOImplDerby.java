@@ -10,10 +10,44 @@ import com.arqui_web.tp_integrador1.daos.ProductoDAO;
 import com.arqui_web.tp_integrador1.model.Producto;
 import com.arqui_web.tp_integrador1.service.ConnectionFactory;
 
+/**
+ * Implementación de {@link ProductoDAO} para la base de datos DErby.
+ * <p>
+ * Esta clase proporciona las operaciones básicas de persistencia para la
+ * entidad {@link Producto}, gestionando la conexión mediante
+ * {@link ConnectionFactory}.
+ * </p>
+ *
+ * <p>
+ * Métodos implementados:
+ * </p>
+ * <ul>
+ * <li>Crear la tabla de productos en la base de datos con
+ * {@link #createTable()}.</li>
+ * <li>Insertar instancias de {@link Producto} con
+ * {@link #insertPRoducto(Producto)}.</li>
+ * <li>Obtener el {@link Producto} con mayor recaudacion con
+ * {@link #getProductoMayorRecaudacion()}.</li>
+ * <li>Cerrar la conexión con {@link #closeConnection()}.</li>
+ * </ul>
+ *
+ * <p>
+ * <b>Nota:</b> En caso de error, los métodos capturan {@link SQLException} e
+ * imprimen en consola. El método {@code getProductoMayorRecaudacion()}
+ * retornará {@code null} si ocurre un error.
+ * </p>
+ */
 public class ProductoDAOImplDerby implements ProductoDAO {
 
 	private Connection connection;
 
+	/**
+	 * Constructor por defecto.
+	 * <p>
+	 * Intenta establecer una conexión a Derby mediante {@link ConnectionFactory}.
+	 * Si no puede, lanza una excepción que es capturada e impresa en consola.
+	 * </p>
+	 */
 	public ProductoDAOImplDerby() {
 		try {
 			this.connection = ConnectionFactory.getInstance().connect(ConnectionFactory.DERBY);
@@ -25,6 +59,20 @@ public class ProductoDAOImplDerby implements ProductoDAO {
 		}
 	}
 
+	/**
+	 * Crea la tabla {@code Producto} en la base de datos Derby.
+	 * <p>
+	 * La tabla contiene las siguientes columnas:
+	 * <ul>
+	 * <li>{@code id} (clave primaria, autoincremental).</li>
+	 * <li>{@code nombre} (VARCHAR 45).</li>
+	 * <li>{@code valor} (DECIMAL 10,2).</li>
+	 * </ul>
+	 * </p>
+	 * <p>
+	 * Si la conexión está cerrada, intenta reabrirla automáticamente.
+	 * </p>
+	 */
 	@Override
 	public void createTable() {
 		try {
@@ -43,6 +91,14 @@ public class ProductoDAOImplDerby implements ProductoDAO {
 		}
 	}
 
+	/**
+	 * Inserta un nuevo producto en la tabla {@code Producto}.
+	 *
+	 * @param p el objeto {@link Producto} a insertar
+	 *          <p>
+	 *          Si la conexión está cerrada, intenta reabrirla automáticamente.
+	 *          </p>
+	 */
 	@Override
 	public void insertProducto(Producto p) {
 		try {
@@ -62,6 +118,22 @@ public class ProductoDAOImplDerby implements ProductoDAO {
 		}
 	}
 
+	/**
+	 * Devuelve el {@link Producto} que tenga la mayor recaudacion
+	 * <p>
+	 * Se define “recaudación” como cantidad de productos vendidos multiplicado por
+	 * su valor
+	 *
+	 * @return un {@link Producto} con las columnas:
+	 *         <ul>
+	 *         <li>{@code id}</li>
+	 *         <li>{@code nombre}</li>
+	 *         <li>{@code valor}</li>
+	 *         <li>{@code recaudacion} (suma total de las cantidades multiplicado
+	 *         por su valor)</li>
+	 *         </ul>
+	 *         o {@code null} si ocurre un error.
+	 */
 	@Override
 	public Producto getProductoMayorRecaudacion() {
 		try {
@@ -90,6 +162,9 @@ public class ProductoDAOImplDerby implements ProductoDAO {
 		return null;
 	}
 
+	/**
+	 * Cierra la conexión activa a la base de datos Derby, si está abierta.
+	 */
 	@Override
 	public void closeConnection() {
 		try {
