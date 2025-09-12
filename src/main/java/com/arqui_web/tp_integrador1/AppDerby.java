@@ -103,32 +103,32 @@ public class AppDerby {
 		// Crear los DAOs y las tablas correspondientes
 		// La conexión se mantiene como atributo dentro del DAO
 		ClienteDAO clienteDAO = daoFactory.getClienteDAO(ConnectionFactory.DERBY);
-//	    clienteDAO.createTable(); // Verifica internamente si la conexión está abierta antes de usarla
+	    clienteDAO.createTable(); // Verifica internamente si la conexión está abierta antes de usarla
 
 		FacturaDAO facturaDAO = daoFactory.getFacturaDAO(ConnectionFactory.DERBY);
-//	    facturaDAO.createTable(); // Misma lógica: la conexión se gestiona dentro del DAO
+	    facturaDAO.createTable(); // Misma lógica: la conexión se gestiona dentro del DAO
 
 		ProductoDAO productoDAO = daoFactory.getProductoDAO(ConnectionFactory.DERBY);
-//	    productoDAO.createTable();
+	    productoDAO.createTable();
 
 		FacturaProductoDAO facturaProductoDAO = daoFactory.getFacturaProductoDAO(ConnectionFactory.DERBY);
-//	    facturaProductoDAO.createTable();
+	    facturaProductoDAO.createTable();
 
 		System.out.println("Tablas creadas.");
 
 		// Cargar datos desde CSVs usando los DAOs correspondientes
 		// Cada loader recibe el DAO que mantiene su propia conexión como atributo
 		ClienteLoaderCSV loaderC = new ClienteLoaderCSV(clienteDAO);
-//	    loaderC.loadFromCSV("clientes.csv"); // CSV en src/main/resources
+	    loaderC.loadFromCSV("clientes.csv"); // CSV en src/main/resources
 
 		FacturaLoaderCSV loaderF = new FacturaLoaderCSV(facturaDAO);
-//	    loaderF.loadFromCSV("facturas.csv");
+	    loaderF.loadFromCSV("facturas.csv");
 
 		ProductoLoaderCSV loaderP = new ProductoLoaderCSV(productoDAO);
-//	    loaderP.loadFromCSV("productos.csv");
+	    loaderP.loadFromCSV("productos.csv");
 
 		FacturaProductoLoaderCSV loaderFP = new FacturaProductoLoaderCSV(facturaProductoDAO);
-//	    loaderFP.loadFromCSV("facturas-productos.csv");
+	    loaderFP.loadFromCSV("facturas-productos.csv");
 
 		System.out.println("Productos cargados desde CSV.");
 
