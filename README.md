@@ -59,10 +59,10 @@ src/ main/ resources
   - Crear la base de datos tpIntegrador1 en MySQL (Derby se crea automaticamente).
   - Ajustar credenciales en ConnectionFactory.java si es necesario.
 
-3. Compilar y ejecutar:
+3.  Ejecutar:
     ```
-    javac -d bin src/**/*.java
-    java -cp bin App
+    AppMySQL.java
+    AppDerby.java
     ```
 
 ---
